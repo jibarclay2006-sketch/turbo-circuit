@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090b12" />
+    <meta
+      name="description"
+      content="Turbo Circuit is a fast, fully playable arcade racing game with drifting, nitro, AI rivals, and three tracks."
+    />
+    <title>Turbo Circuit — Arcade Racing</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect rx='14' width='64' height='64' fill='%23090b12'/><path d='M8 38h20l5-12h23L47 47H20z' fill='%23ff3d68'/><circle cx='22' cy='47' r='7' fill='%23090b12' stroke='%23fff' stroke-width='3'/><circle cx='46' cy='47' r='7' fill='%23090b12' stroke='%23fff' stroke-width='3'/></svg>" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button class="brand" id="brandButton" type="button" aria-label="Return to main menu">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>TURBO <b>CIRCUIT</b></span>
+        </button>
+        <div class="topbar-actions">
+          <button class="icon-button" id="muteButton" type="button" aria-label="Mute sound" title="Mute (M)">
+            <span class="sound-on" aria-hidden="true">◖))</span>
+            <span class="sound-off" aria-hidden="true">◖×</span>
+          </button>
+          <button class="icon-button" id="fullscreenButton" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+            <span aria-hidden="true">⛶</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="gameShell" class="menu-active" aria-label="Turbo Circuit racing game">
+        <canvas id="gameCanvas" aria-label="Racing game view"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <section id="menuScreen" class="screen menu-screen" aria-labelledby="gameTitle">
+          <div class="menu-copy">
+            <p class="eyebrow"><span></span> ARCADE RACING // SEASON 01</p>
+            <h1 id="gameTitle">TURBO<br /><em>CIRCUIT</em></h1>
+            <p class="tagline">Brake late. Drift wide. Leave them in the neon.</p>
+          </div>
+
+          <div class="setup-panel glass-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-label">01</span>
+                <h2>Choose your circuit</h2>
+              </div>
+              <span id="bestTimeLabel" class="best-time">BEST —:—.---</span>
+            </div>
+
+            <div class="track-picker" role="radiogroup" aria-label="Track selection">
+              <button class="track-card selected" type="button" data-track="sunset" role="radio" aria-checked="true">
+                <span class="track-art track-art-sunset"><i></i></span>
+                <span class="track-info">
+                  <b>Sunset Loop</b>
+                  <small>Fast · 3 laps</small>
+                </span>
+                <span class="track-difficulty" aria-label="Difficulty one out of three"><i></i><i></i><i></i></span>
+              </button>
+              <button class="track-card" type="button" data-track="harbor" role="radio" aria-checked="false">
+                <span class="track-art track-art-harbor"><i></i></span>
+                <span class="track-info">
+                  <b>Harbor Run</b>
+                  <small>Technical · 3 laps</small>
+                </span>
+                <span class="track-difficulty two" aria-label="Difficulty two out of three"><i></i><i></i><i></i></span>
+              </button>
+              <button class="track-card" type="button" data-track="alpine" role="radio" aria-checked="false">
+                <span class="track-art track-art-alpine"><i></i></span>
+                <span class="track-info">
+                  <b>Alpine Rush</b>
+                  <small>Narrow · 4 laps</small>
+                </span>
+                <span class="track-difficulty three" aria-label="Difficulty three out of three"><i></i><i></i><i></i></span>
+              </button>
+            </div>
+
+            <div class="setup-row">
+              <div class="setup-group">
+                <span class="step-label">02</span>
+                <div>
+                  <label>Rival skill</label>
+                  <div class="segmented" id="difficultyPicker" role="radiogroup" aria-label="Rival skill">
+                    <button type="button" data-difficulty="rookie" role="radio" aria-checked="false">Rookie</button>
+                    <button class="selected" type="button" data-difficulty="pro" role="radio" aria-checked="true">Pro</button>
+                    <button type="button" data-difficulty="legend" role="radio" aria-checked="false">Legend</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="setup-group paint-group">
+                <span class="step-label">03</span>
+                <div>
+                  <label>Your paint</label>
+                  <div class="paint-picker" id="paintPicker" role="radiogroup" aria-label="Car paint color">
+                    <button class="selected" type="button" data-color="#ff3d68" style="--paint:#ff3d68" aria-label="Crimson" aria-checked="true"></button>
+                    <button type="button" data-color="#00d9ff" style="--paint:#00d9ff" aria-label="Cyan" aria-checked="false"></button>
+                    <button type="button" data-color="#ffd447" style="--paint:#ffd447" aria-label="Gold" aria-checked="false"></button>
+                    <button type="button" data-color="#a8ff60" style="--paint:#a8ff60" aria-label="Lime" aria-checked="false"></button>
+                    <button type="button" data-color="#b770ff" style="--paint:#b770ff" aria-label="Violet" aria-checked="false"></button>
+                    <button type="button" data-color="#ff8b3d" style="--paint:#ff8b3d" aria-label="Orange" aria-checked="false"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="startButton" class="primary-button" type="button">
+              <span>START RACE</span>
+              <kbd>ENTER</kbd>
+              <i aria-hidden="true">→</i>
+            </button>
+
+            <div class="quick-controls" aria-label="Game controls">
+              <span><kbd>WASD</kbd><small>Drive</small></span>
+              <span><kbd>SPACE</kbd><small>Drift</small></span>
+              <span><kbd>SHIFT</kbd><small>Nitro</small></span>
+              <span><kbd>P</kbd><small>Pause</small></span>
+              <span><kbd>🎮</kbd><small>Gamepad</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="hud" class="hud" hidden aria-label="Race information">
+          <div class="hud-block race-position">
+            <span class="hud-label">POSITION</span>
+            <strong id="positionValue">1<sup>st</sup></strong>
+            <small id="fieldValue">/ 8</small>
+          </div>
+
+          <div class="hud-center">
+            <div class="lap-chip"><span>LAP</span><b id="lapValue">1 / 3</b></div>
+            <div class="time-readout">
+              <span class="hud-label">RACE TIME</span>
+              <b id="timeValue">00:00.000</b>
+              <small id="lapTimeValue">LAP 00:00.000</small>
+            </div>
+          </div>
+
+          <div class="hud-block minimap-wrap">
+            <canvas id="minimap" width="190" height="126" aria-label="Track minimap"></canvas>
+          </div>
+
+          <div class="speed-cluster">
+            <div class="speed-ring" id="speedRing">
+              <div>
+                <b id="speedValue">0</b>
+                <span>KM/H</span>
+              </div>
+            </div>
+            <div class="nitro-wrap">
+              <span><b>NITRO</b><i id="nitroPercent">100%</i></span>
+              <div class="nitro-track"><i id="nitroBar"></i></div>
+            </div>
+          </div>
+
+          <div id="driftMeter" class="drift-meter" aria-live="polite">
+            <span>DRIFT</span>
+            <b id="driftValue">+0</b>
+          </div>
+
+          <button id="pauseButton" class="pause-button" type="button" aria-label="Pause race">Ⅱ</button>
+        </section>
+
+        <div id="countdown" class="countdown" hidden aria-live="assertive"><span>3</span></div>
+        <div id="raceMessage" class="race-message" hidden aria-live="polite"></div>
+
+        <section id="pauseScreen" class="screen modal-screen" hidden aria-labelledby="pauseTitle">
+          <div class="modal-card glass-panel">
+            <p class="eyebrow">RACE CONTROL</p>
+            <h2 id="pauseTitle">PAUSED</h2>
+            <p>Take a breath. The circuit will wait.</p>
+            <button id="resumeButton" class="primary-button" type="button"><span>RESUME</span><kbd>P</kbd><i>→</i></button>
+            <div class="modal-actions">
+              <button id="restartButton" class="secondary-button" type="button">Restart race</button>
+              <button id="menuButton" class="secondary-button" type="button">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultsScreen" class="screen results-screen" hidden aria-labelledby="resultTitle">
+          <div class="results-card glass-panel">
+            <div class="result-banner">
+              <p id="resultEyebrow" class="eyebrow">RACE COMPLETE</p>
+              <h2 id="resultTitle">PODIUM FINISH</h2>
+              <p id="resultSummary">Sunset Loop conquered.</p>
+            </div>
+            <div class="result-stats">
+              <div><span>FINISH</span><b id="resultPosition">1st</b></div>
+              <div><span>TOTAL</span><b id="resultTime">00:00.000</b></div>
+              <div><span>BEST LAP</span><b id="resultBestLap">00:00.000</b></div>
+              <div><span>DRIFT SCORE</span><b id="resultDrift">0</b></div>
+            </div>
+            <div class="standings-wrap">
+              <h3>FINAL STANDINGS</h3>
+              <ol id="standings" class="standings"></ol>
+            </div>
+            <div class="results-actions">
+              <button id="raceAgainButton" class="primary-button" type="button"><span>RACE AGAIN</span><i>↻</i></button>
+              <button id="nextTrackButton" class="secondary-button" type="button">Next circuit</button>
+              <button id="resultsMenuButton" class="secondary-button" type="button">Main menu</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="touchControls" class="touch-controls" hidden aria-label="Touch driving controls">
+          <div class="touch-steer">
+            <button type="button" data-control="left" aria-label="Steer left">‹</button>
+            <button type="button" data-control="right" aria-label="Steer right">›</button>
+          </div>
+          <div class="touch-actions">
+            <button class="touch-drift" type="button" data-control="drift">DRIFT</button>
+            <button class="touch-nitro" type="button" data-control="boost">N₂O</button>
+            <button class="touch-brake" type="button" data-control="brake">BRAKE</button>
+            <button class="touch-throttle" type="button" data-control="throttle">GO</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer-note">
+        <span>Built for speed // Audio starts after you press Start</span>
+        <span>v1.0</span>
+      </footer>
+    </div>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>

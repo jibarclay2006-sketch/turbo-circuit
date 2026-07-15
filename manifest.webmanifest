@@ -1,0 +1,12 @@
+{
+  "name": "Turbo Circuit",
+  "short_name": "Turbo Circuit",
+  "description": "A fast arcade racing game with drifting, nitro, and AI rivals.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080d",
+  "theme_color": "#090b12",
+  "categories": ["games", "entertainment"]
+}
