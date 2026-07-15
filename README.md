@@ -2,6 +2,8 @@
 
 Turbo Circuit is a complete top-down arcade racing game built with plain HTML, CSS, JavaScript, Canvas, and the Web Audio API. It has no runtime dependencies and no external assets—the visuals and sound effects are generated in the browser.
 
+**Play online:** [jibarclay2006-sketch.github.io/turbo-circuit](https://jibarclay2006-sketch.github.io/turbo-circuit/)
+
 ## Play
 
 Open the GitHub Pages link for this repository, or run it locally:
