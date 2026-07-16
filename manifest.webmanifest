@@ -1,7 +1,7 @@
 {
   "name": "Turbo Circuit",
   "short_name": "Turbo Circuit",
-  "description": "A fast arcade racing game with drifting, nitro, and AI rivals.",
+  "description": "A nine-level arcade racing campaign with three event types, progression, drifting, nitro, and AI rivals.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

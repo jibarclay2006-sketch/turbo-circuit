@@ -1,4 +1,4 @@
-const CACHE_NAME = "turbo-circuit-v1";
+const CACHE_NAME = "turbo-circuit-v2";
 const GAME_FILES = ["./", "./index.html", "./style.css", "./src/core.js", "./src/game.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
